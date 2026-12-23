@@ -1,13 +1,13 @@
 ---
 title: "コードは戻せてもマイグレーションは戻せない"
-date: 2026-12-23
+date: 2026-12-23T08:38:38+08:00
 description: "Claude Codeのコードは約1年前からClaudeが100%書いているといいます。ただWebアプリではコードを戻せてもDBのマイグレーションはそう簡単に戻せません。開発手法とデリバリーと運用をセットで考えて進化させる必要があるのではないかという話です。"
 tags:
   - tech
   - ai
   - database
 image: /images/posts/ai-webapp-migrations/hero.png
-imageAlt: ""
+imageAlt: "クリーム色の紙に鉛筆で描いた線画。左で小さなロボットがノートPCに向かい、その横にデータベースを思わせる円柱の積み重ねがある。職人が段になった木の梁に板をはめ込んでいる。文字はない"
 ---
 Lex FridmanのポッドキャストにAnthropicのBoris Chernyが出ていて、Claude Codeのコードは約1年前からClaudeが100%書いていると話していました（[Lex Fridman Podcast #507](https://lexfridman.com/boris-cherny-katelyn-lesse)）。書かれたコードは別のClaudeがレビューし、また別のClaudeがセキュリティを確認して承認しマージする。Boris自身も6か月ほど前からコードを読むのをやめたそうです。
 

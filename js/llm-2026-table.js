@@ -4,13 +4,44 @@
   if (!root) return;
   var src = root.getAttribute("data-src");
   var status = root.querySelector(".llm2026__status");
+  var lang = root.getAttribute("data-lang") === "en" ? "en" : "ja";
+  var T = {
+    ja: {
+      search: "モデル名・開発元で検索",
+      providerLabel: "開発元で絞り込み",
+      providerAll: "開発元: すべて",
+      weightsLabel: "公開形態で絞り込み",
+      weightsAll: "公開形態: すべて",
+      open: "オープンウェイト",
+      prop: "プロプライエタリ",
+      openShort: "オープン",
+      region: "2026年に出たLLMとベンチマークの一覧（横にスクロールできます）",
+      failed: "表のデータを読み込めませんでした。下のCSVからご覧ください。",
+      count: function (a, b) { return a + " / " + b + " 件"; },
+      cols: { name: "モデル", provider: "開発元", release_date: "公開日", open_weights: "公開形態", params_b: "パラメータ数 (B)", arena_text: "LMArena テキスト" }
+    },
+    en: {
+      search: "Search by model or provider",
+      providerLabel: "Filter by provider",
+      providerAll: "Provider: all",
+      weightsLabel: "Filter by weights",
+      weightsAll: "Weights: all",
+      open: "Open weights",
+      prop: "Proprietary",
+      openShort: "Open",
+      region: "LLMs released in 2026 and their benchmarks (scroll sideways to see more)",
+      failed: "The table data could not be loaded. Please use the CSV linked below.",
+      count: function (a, b) { return a + " / " + b + " models"; },
+      cols: { name: "Model", provider: "Provider", release_date: "Release date", open_weights: "Weights", params_b: "Parameters (B)", arena_text: "LMArena Text" }
+    }
+  }[lang];
 
   var COLS = [
-    { key: "name", label: "モデル", type: "text", sticky: true },
-    { key: "provider", label: "開発元", type: "text" },
-    { key: "release_date", label: "公開日", type: "text" },
-    { key: "open_weights", label: "公開形態", type: "weights" },
-    { key: "params_b", label: "パラメータ数 (B)", type: "num" },
+    { key: "name", label: T.cols.name, type: "text", sticky: true },
+    { key: "provider", label: T.cols.provider, type: "text" },
+    { key: "release_date", label: T.cols.release_date, type: "text" },
+    { key: "open_weights", label: T.cols.open_weights, type: "weights" },
+    { key: "params_b", label: T.cols.params_b, type: "num" },
     { key: "aa_progress_index", label: "AA Progress Index", type: "num" },
     { key: "aa_gpqa_diamond", label: "GPQA Diamond (AA) %", type: "num" },
     { key: "epoch_gpqa_diamond", label: "GPQA Diamond (Epoch) %", type: "num" },
@@ -22,7 +53,7 @@
     { key: "epoch_simpleqa_verified", label: "SimpleQA Verified %", type: "num" },
     { key: "arc_agi_2", label: "ARC-AGI-2 %", type: "num" },
     { key: "epoch_eci", label: "Epoch Capabilities Index", type: "num" },
-    { key: "arena_text", label: "LMArena テキスト", type: "num" }
+    { key: "arena_text", label: T.cols.arena_text, type: "num" }
   ];
 
   function el(tag, cls, text) {
@@ -34,7 +65,7 @@
 
   function fmt(v, col) {
     if (v == null || v === "") return "—";
-    if (col.type === "weights") return v ? "オープン" : "プロプライエタリ";
+    if (col.type === "weights") return v ? T.openShort : T.prop;
     if (col.type === "num") {
       var n = Number(v);
       if (col.key === "params_b") return String(Math.round(n * 100) / 100);
@@ -47,7 +78,7 @@
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(init)
     .catch(function () {
-      if (status) status.textContent = "表のデータを読み込めませんでした。下のCSVからご覧ください。";
+      if (status) status.textContent = T.failed;
     });
 
   function init(data) {
@@ -62,12 +93,12 @@
     var controls = el("div", "llm2026__controls");
     var search = el("input", "llm2026__search");
     search.type = "search";
-    search.placeholder = "モデル名・開発元で検索";
-    search.setAttribute("aria-label", "モデル名・開発元で検索");
+    search.placeholder = T.search;
+    search.setAttribute("aria-label", T.search);
 
     var provSel = el("select", "llm2026__select");
-    provSel.setAttribute("aria-label", "開発元で絞り込み");
-    provSel.appendChild(new Option("開発元: すべて", ""));
+    provSel.setAttribute("aria-label", T.providerLabel);
+    provSel.appendChild(new Option(T.providerAll, ""));
     var providers = [];
     rows.forEach(function (r) { if (providers.indexOf(r.provider) < 0) providers.push(r.provider); });
     providers.sort(function (a, b) { return a.localeCompare(b, "en"); });
@@ -77,10 +108,10 @@
     });
 
     var wSel = el("select", "llm2026__select");
-    wSel.setAttribute("aria-label", "公開形態で絞り込み");
-    wSel.appendChild(new Option("公開形態: すべて", ""));
-    wSel.appendChild(new Option("オープンウェイト", "open"));
-    wSel.appendChild(new Option("プロプライエタリ", "prop"));
+    wSel.setAttribute("aria-label", T.weightsLabel);
+    wSel.appendChild(new Option(T.weightsAll, ""));
+    wSel.appendChild(new Option(T.open, "open"));
+    wSel.appendChild(new Option(T.prop, "prop"));
 
     var count = el("span", "llm2026__count");
     count.setAttribute("aria-live", "polite");
@@ -92,7 +123,7 @@
     var wrap = el("div", "llm2026__scroll");
     wrap.tabIndex = 0;
     wrap.setAttribute("role", "region");
-    wrap.setAttribute("aria-label", "2026年に出たLLMとベンチマークの一覧（横にスクロールできます）");
+    wrap.setAttribute("aria-label", T.region);
     var table = el("table", "llm2026__table");
     var thead = el("thead");
     var hr = el("tr");
@@ -156,7 +187,7 @@
         frag.appendChild(tr);
       });
       tbody.appendChild(frag);
-      count.textContent = list.length + " / " + rows.length + " 件";
+      count.textContent = T.count(list.length, rows.length);
       COLS.forEach(function (c) {
         var x = buttons[c.key];
         var active = c.key === state.sortKey;

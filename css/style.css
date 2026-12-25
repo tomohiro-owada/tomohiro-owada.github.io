@@ -1206,3 +1206,142 @@ main .series-nav__soon {
         text-align: left;
     }
 }
+
+/* ===== 2026 LLM benchmark table (post: llm-2026-benchmarks) ===== */
+.llm2026 {
+    margin: 1.6em 0 0.6em;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+.llm2026__status {
+    color: #666;
+    margin: 0;
+}
+.llm2026__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+.llm2026__controls input,
+.llm2026__controls select {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--text-color);
+    max-width: 100%;
+}
+.llm2026__search {
+    flex: 1 1 14rem;
+}
+.llm2026__count {
+    margin-left: auto;
+    color: #666;
+    white-space: nowrap;
+}
+.llm2026__scroll {
+    overflow: auto;
+    max-height: 75vh;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+main table.llm2026__table {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+main .llm2026__table th,
+main .llm2026__table td {
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid #f0f0f0;
+    padding: 0.35em 0.6em;
+    white-space: nowrap;
+    background: #fff;
+}
+main .llm2026__table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f7f7f7;
+    vertical-align: bottom;
+}
+main .llm2026__table .llm2026__sticky {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    font-weight: 600;
+    border-right: 1px solid var(--border-color);
+}
+main .llm2026__table thead .llm2026__sticky {
+    z-index: 3;
+}
+main .llm2026__table .llm2026__num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+main .llm2026__table tbody tr:nth-child(even) td,
+main .llm2026__table tbody tr:nth-child(even) th {
+    background: #fafafa;
+}
+main .llm2026__table .llm2026__na {
+    color: #aaa;
+    text-align: center;
+}
+.llm2026__sort {
+    font: inherit;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.llm2026__sort:hover,
+.llm2026__sort:focus-visible {
+    text-decoration: underline;
+}
+.llm2026-note {
+    font-size: 0.9rem;
+    color: #555;
+}
+@media (min-width: 1100px) {
+    .llm2026 {
+        width: min(1100px, calc(100vw - 3rem));
+        margin-left: calc((100% - min(1100px, calc(100vw - 3rem))) / 2);
+    }
+}
+@media (max-width: 640px) {
+    .llm2026__count {
+        margin-left: 0;
+    }
+}
+.llm2026-all {
+    margin: 1em 0 1.8em;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.llm2026-all summary {
+    cursor: pointer;
+    margin-bottom: 0.6em;
+}
+main .llm2026-all table {
+    width: max-content;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+main .llm2026-all th,
+main .llm2026-all td {
+    white-space: nowrap;
+    padding: 0.35em 0.6em;
+}

@@ -58,6 +58,9 @@ module.exports = function(eleventyConfig) {
   
   // Keep original images for markdown compatibility
   eleventyConfig.addPassthroughCopy("images");
+  // Static assets for the 2026 LLM benchmark table (post: llm-2026-benchmarks)
+  eleventyConfig.addPassthroughCopy("js");
+  eleventyConfig.addPassthroughCopy({ "src/data": "data" });
   
   // 絶対URLにする（http(s)で始まるものはそのまま）
   eleventyConfig.addFilter("absoluteUrl", (path, base) => {
